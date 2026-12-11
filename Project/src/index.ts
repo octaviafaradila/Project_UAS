@@ -37,7 +37,7 @@ while (berjalan) {
             break;
 
         case "2":
-            console.log("Lihat Mahasiswa");
+            lihatMahasiswa(dataList);
             break;
             
         case "3":
@@ -114,4 +114,62 @@ function tambahMahasiswa(dataList: Mahasiswa[]): void {
     dataList.push(dataMahasiswa);
 
     console.log("Data mahasiswa berhasil ditambahkan!");
+}
+
+
+// 3. LIHAT MAHASISWA
+
+function lihatMahasiswa(dataList: Mahasiswa[]): void {
+    console.log("\n========== LIHAT MAHASISWA ==========");
+
+    // Memeriksa apakah data kosong
+    if (dataList.length === 0) {
+        console.log("Data tidak ditemukan!");
+        return;
+    }
+
+    // Menampilkan judul tabel
+    console.log(
+        `\n${"NIM".padEnd(9)}${"Nama".padEnd(15)}${"Umur".padEnd(7)}${"Jurusan".padEnd(15)}`
+    );
+
+    console.log("=".repeat(46));
+
+    // Menampilkan seluruh data mahasiswa
+    for (const mhs of dataList) {
+        console.log(
+            `${mhs.nim.padEnd(9)}${mhs.nama.padEnd(15)}${String(mhs.umur).padEnd(7)}${mhs.jurusan.padEnd(15)}`
+        );
+    }
+}
+
+
+// 3. LIHAT MAHASISWA
+
+
+while (berjalan) {
+    console.log("\n==============================");
+    console.log("     SISTEM DATA MAHASISWA");
+    console.log("==============================");
+
+    console.log("1. Lihat Mahasiswa");
+    console.log("2. Keluar");
+
+    const pilihan = readlineSync.question(
+        "Pilih menu (1-2): "
+    );
+
+    switch (pilihan) {
+        case "1":
+            lihatMahasiswa(dataList);
+            break;
+
+        case "2":
+            console.log("Program selesai.");
+            berjalan = false;
+            break;
+
+        default:
+            console.log("Pilihan tidak tersedia!");
+    }
 }
