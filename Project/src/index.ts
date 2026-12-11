@@ -1,4 +1,12 @@
 import * as readlineSync from "readline-sync";
+interface Mahasiswa {
+    nim: string;
+    nama: string;
+    umur: number;
+    jurusan: string;
+}
+
+let dataList: Mahasiswa[] = [];
 
 // 1. MENU UTAMA
 
@@ -25,7 +33,7 @@ while (berjalan) {
     switch (choice) {
 
         case "1":
-            console.log("Tambah Mahasiswa");
+            tambahMahasiswa(dataList);
             break;
 
         case "2":
@@ -52,4 +60,58 @@ while (berjalan) {
         default:
             console.log("Pilihan tidak tersedia!");
     }
+}
+
+
+
+// 2. TAMBAH MAHASISWA
+
+function tambahMahasiswa(dataList: Mahasiswa[]): void {
+    console.log("\n========== TAMBAH MAHASISWA ==========");
+
+    const nim = readlineSync.question("NIM (3 digit) : ");
+
+    if (!/^\d{3}$/.test(nim)) {
+        console.log("NIM harus terdiri dari 3 digit angka!");
+        return;
+    }
+
+    const nimAda = dataList.some(mhs => mhs.nim === nim);
+
+    if (nimAda) {
+        console.log("NIM sudah digunakan!");
+        return;
+    }
+
+    const nama = readlineSync.question("Nama : ").trim();
+
+    if (nama === "") {
+        console.log("Nama tidak boleh kosong!");
+        return;
+    }
+
+    const umur = readlineSync.question("Umur : ");
+
+    if (!/^\d+$/.test(umur) || Number(umur) <= 0) {
+        console.log("Umur harus berupa angka positif!");
+        return;
+    }
+
+    const jurusan = readlineSync.question("Jurusan : ").trim();
+
+    if (jurusan === "") {
+        console.log("Jurusan tidak boleh kosong!");
+        return;
+    }
+
+    const dataMahasiswa: Mahasiswa = {
+        nim,
+        nama,
+        umur: Number(umur),
+        jurusan
+    };
+
+    dataList.push(dataMahasiswa);
+
+    console.log("Data mahasiswa berhasil ditambahkan!");
 }
