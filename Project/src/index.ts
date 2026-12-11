@@ -41,7 +41,7 @@ while (berjalan) {
             break;
             
         case "3":
-            console.log("Cari Mahasiswa");
+            cariMahasiswa(dataList);
             break;
             
         case "4":
@@ -144,32 +144,37 @@ function lihatMahasiswa(dataList: Mahasiswa[]): void {
 }
 
 
-// 3. LIHAT MAHASISWA
 
+// 4. CARI MAHASISWA
 
-while (berjalan) {
-    console.log("\n==============================");
-    console.log("     SISTEM DATA MAHASISWA");
-    console.log("==============================");
+function cariMahasiswa(dataList: Mahasiswa[]): void {
 
-    console.log("1. Lihat Mahasiswa");
-    console.log("2. Keluar");
+    console.log("\n========== CARI MAHASISWA ==========");
 
-    const pilihan = readlineSync.question(
-        "Pilih menu (1-2): "
+    const searchNim = readlineSync.question(
+        "Masukkan NIM yang dicari : "
     );
 
-    switch (pilihan) {
-        case "1":
-            lihatMahasiswa(dataList);
-            break;
+    const mahasiswa = dataList.find(
+        mhs => mhs.nim === searchNim
+    );
 
-        case "2":
-            console.log("Program selesai.");
-            berjalan = false;
-            break;
+    if (mahasiswa !== undefined) {
 
-        default:
-            console.log("Pilihan tidak tersedia!");
+        console.log("\nData Mahasiswa Ditemukan!");
+
+        console.log(`NIM    : ${mahasiswa.nim}`);
+
+        console.log(`Nama    : ${mahasiswa.nama}`);
+
+        console.log(`Umur   : ${mahasiswa.umur}`);
+
+        console.log(`Jurusan : ${mahasiswa.jurusan}`);
+
+    } else {
+
+        console.log("Data mahasiswa tidak ditemukan!");
+
     }
+
 }
