@@ -49,7 +49,7 @@ while (berjalan) {
             break;
             
         case "5":
-            console.log("Hapus Mahasiswa");
+            hapusMahasiswa(dataList);
             break;
 
         case "6":
@@ -219,3 +219,44 @@ mahasiswa.jurusan = jurusanBaru;;
     console.log("Data mahasiswa berhasil diperbarui!");
 }
 
+
+// 6. HAPUS MAHASISWA
+
+function hapusMahasiswa(dataList: Mahasiswa[]): void {
+    console.log("\n========== HAPUS MAHASISWA ==========");
+
+    const searchNim = readlineSync.question(
+        "Masukkan NIM yang ingin dihapus : "
+    );
+
+    const index = dataList.findIndex(
+        mhs => mhs.nim === searchNim
+    );
+
+    if (index === -1) {
+        console.log("Data mahasiswa tidak ditemukan!");
+        return;
+    }
+
+    const mahasiswa = dataList[index];
+
+    if (mahasiswa === undefined) {
+        console.log("Data mahasiswa tidak ditemukan!");
+        return;
+    }
+
+    console.log("\nData mahasiswa ditemukan!");
+    console.log(`NIM : ${mahasiswa.nim}`);
+    console.log(`Nama : ${mahasiswa.nama}`);
+
+    const konfirmasi = readlineSync.question(
+        "Yakin ingin menghapus data ini? (y/n) : "
+    );
+
+    if (konfirmasi.toLowerCase() === "y") {
+        dataList.splice(index, 1);
+        console.log("Data mahasiswa berhasil dihapus!");
+    } else {
+        console.log("Penghapusan dibatalkan!");
+    }
+}
