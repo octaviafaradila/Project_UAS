@@ -45,7 +45,7 @@ while (berjalan) {
             break;
             
         case "4":
-            console.log("Update Mahasiswa");
+            updateMahasiswa(dataList);
             break;
             
         case "5":
@@ -178,3 +178,44 @@ function cariMahasiswa(dataList: Mahasiswa[]): void {
     }
 
 }
+
+
+// 5. UPDATE MAHASISWA
+
+function updateMahasiswa(dataList: Mahasiswa[]): void {
+    console.log("\n========== UPDATE MAHASISWA ==========");
+
+    if (dataList.length === 0) {
+        console.log("Data mahasiswa belum tersedia!");
+        return;
+    }
+
+    const nim = readlineSync.question("Masukkan NIM mahasiswa: ");
+
+    const index = dataList.findIndex((mhs) => mhs.nim === nim);
+
+    if (index === -1) {
+        console.log("Mahasiswa tidak ditemukan!");
+        return;
+    }
+
+    console.log("Data mahasiswa ditemukan!");
+
+    const namaBaru = readlineSync.question("Masukkan nama baru: ");
+    const umurBaru = Number(readlineSync.question("Masukkan umur baru: "));
+    const jurusanBaru = readlineSync.question("Masukkan jurusan baru: ");
+
+    const mahasiswa = dataList[index];
+
+if (!mahasiswa) {
+    console.log("Data mahasiswa tidak ditemukan!");
+    return;
+}
+
+mahasiswa.nama = namaBaru;
+mahasiswa.umur = umurBaru;
+mahasiswa.jurusan = jurusanBaru;;
+
+    console.log("Data mahasiswa berhasil diperbarui!");
+}
+
