@@ -53,9 +53,9 @@ while (berjalan) {
             break;
 
         case "6":
-            console.log("Terima kasih! Program selesai.");
-            berjalan = false;
-            break;
+            console.log("\nTerima kasih telah menggunakan Sistem Data Mahasiswa");
+            console.log("program selesai.");
+            process.exit(0);
 
         default:
             console.log("Pilihan tidak tersedia!");
