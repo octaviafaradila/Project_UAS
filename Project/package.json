@@ -12,7 +12,11 @@
   "type": "commonjs",
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/readline-sync": "^1.4.8",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "readline-sync": "^1.4.10"
   }
 }
