@@ -1,12 +1,75 @@
 import * as readlineSync from "readline-sync";
+
+// Struktur data mahasiswa
 interface Mahasiswa {
     nim: string;
     nama: string;
     umur: number;
     jurusan: string;
+    nilaiSemester: number[];
+    ipk: number;
 }
 
-let dataList: Mahasiswa[] = [];
+// Data awal mahasiswa (seed data)
+let dataList: Mahasiswa[] = [
+    {
+        nim: "101",
+        nama: "Mark",
+        umur: 19,
+        jurusan: "Teknologi Informasi",
+        nilaiSemester: [3.50, 3.75, 3.80],
+        ipk: hitungIPK([3.50, 3.75, 3.80])
+    },
+    {
+        nim: "102",
+        nama: "Hanbin",
+        umur: 20,
+        jurusan: "Teknologi Informasi",
+        nilaiSemester: [3.20, 3.40, 3.60],
+        ipk: hitungIPK([3.20, 3.40, 3.60])
+    },
+    {
+        nim: "103",
+        nama: "Aura",
+        umur: 19,
+        jurusan: "Sistem Informasi",
+        nilaiSemester: [3.80, 3.90, 3.75],
+        ipk: hitungIPK([3.80, 3.90, 3.75])
+    },
+    {
+        nim: "104",
+        nama: "James",
+        umur: 21,
+        jurusan: "Teknologi Informasi",
+        nilaiSemester: [3.60, 3.70, 3.85],
+        ipk: hitungIPK([3.60, 3.70, 3.85])
+    },
+    {
+        nim: "105",
+        nama: "Lucas",
+        umur: 20,
+        jurusan: "Sistem Informasi",
+        nilaiSemester: [3.30, 3.50, 3.65],
+        ipk: hitungIPK([3.30, 3.50, 3.65])
+    }
+];
+
+// Fungsi untuk menghitung IPK mahasiswa
+function hitungIPK(nilaiSemester: number[]): number {
+    if (nilaiSemester.length === 0) {
+        return 0;
+    }
+
+    let totalNilai = 0;
+
+    for (const nilai of nilaiSemester) {
+        totalNilai += nilai;
+    }
+
+    const ipk = totalNilai / nilaiSemester.length;
+
+    return Number(ipk.toFixed(2));
+}
 
 // 1. MENU UTAMA
 
@@ -66,6 +129,7 @@ while (berjalan) {
 
 // 2. TAMBAH MAHASISWA
 
+
 function tambahMahasiswa(dataList: Mahasiswa[]): void {
     console.log("\n========== TAMBAH MAHASISWA ==========");
 
@@ -104,25 +168,55 @@ function tambahMahasiswa(dataList: Mahasiswa[]): void {
         return;
     }
 
+    const jumlahSemester = readlineSync.question(
+        "Jumlah semester : "
+    );
+
+    if (!/^\d+$/.test(jumlahSemester) || Number(jumlahSemester) <= 0) {
+        console.log("Jumlah semester harus berupa angka positif!");
+        return;
+    }
+
+    const nilaiSemester: number[] = [];
+
+    for (let i = 0; i < Number(jumlahSemester); i++) {
+        const inputNilai = readlineSync.question(
+            `Nilai IPK semester ${i + 1} (0-4) : `
+        );
+
+        const nilai = Number(inputNilai);
+
+        if (inputNilai.trim() === "" || isNaN(nilai) || nilai < 0 || nilai > 4) {
+            console.log("Nilai IPK harus berada antara 0 sampai 4!");
+            return;
+        }
+
+        nilaiSemester.push(nilai);
+    }
+
+    const ipk = hitungIPK(nilaiSemester);
+
     const dataMahasiswa: Mahasiswa = {
         nim,
         nama,
         umur: Number(umur),
-        jurusan
+        jurusan,
+        nilaiSemester,
+        ipk
     };
 
     dataList.push(dataMahasiswa);
 
     console.log("Data mahasiswa berhasil ditambahkan!");
+    console.log(`IPK mahasiswa: ${ipk}`);
 }
-
 
 // 3. LIHAT MAHASISWA
 
 function lihatMahasiswa(dataList: Mahasiswa[]): void {
     console.log("\n========== LIHAT MAHASISWA ==========");
 
-    // Memeriksa apakah data kosong
+    // Memeriksa apakah data mahasiswa kosong
     if (dataList.length === 0) {
         console.log("Data tidak ditemukan!");
         return;
@@ -130,53 +224,44 @@ function lihatMahasiswa(dataList: Mahasiswa[]): void {
 
     // Menampilkan judul tabel
     console.log(
-        `\n${"NIM".padEnd(9)}${"Nama".padEnd(15)}${"Umur".padEnd(7)}${"Jurusan".padEnd(15)}`
+        `\n${"NIM".padEnd(9)}${"Nama".padEnd(15)}${"Umur".padEnd(7)}${"Jurusan".padEnd(25)}${"IPK"}`
     );
 
-    console.log("=".repeat(46));
+    console.log("=".repeat(65));
 
-    // Menampilkan seluruh data mahasiswa
+    // Menampilkan seluruh data menggunakan perulangan
     for (const mhs of dataList) {
         console.log(
-            `${mhs.nim.padEnd(9)}${mhs.nama.padEnd(15)}${String(mhs.umur).padEnd(7)}${mhs.jurusan.padEnd(15)}`
+            `${mhs.nim.padEnd(9)}${mhs.nama.padEnd(15)}${String(mhs.umur).padEnd(7)}${mhs.jurusan.padEnd(25)}${mhs.ipk}`
         );
     }
 }
 
-
-
 // 4. CARI MAHASISWA
 
 function cariMahasiswa(dataList: Mahasiswa[]): void {
-
     console.log("\n========== CARI MAHASISWA ==========");
 
-    const searchNim = readlineSync.question(
-        "Masukkan NIM yang dicari : "
-    );
+    // Meminta NIM yang ingin dicari
+    const searchNim = readlineSync.question("Masukkan NIM yang dicari : ");
 
+    // Mencari data mahasiswa menggunakan find
     const mahasiswa = dataList.find(
         mhs => mhs.nim === searchNim
     );
 
+    // Memeriksa apakah data ditemukan
     if (mahasiswa !== undefined) {
-
         console.log("\nData Mahasiswa Ditemukan!");
-
-        console.log(`NIM    : ${mahasiswa.nim}`);
-
-        console.log(`Nama    : ${mahasiswa.nama}`);
-
-        console.log(`Umur   : ${mahasiswa.umur}`);
-
-        console.log(`Jurusan : ${mahasiswa.jurusan}`);
-
+        console.log(`NIM           : ${mahasiswa.nim}`);
+        console.log(`Nama          : ${mahasiswa.nama}`);
+        console.log(`Umur          : ${mahasiswa.umur}`);
+        console.log(`Jurusan       : ${mahasiswa.jurusan}`);
+        console.log(`Nilai Semester: ${mahasiswa.nilaiSemester.join(", ")}`);
+        console.log(`IPK           : ${mahasiswa.ipk}`);
     } else {
-
         console.log("Data mahasiswa tidak ditemukan!");
-
     }
-
 }
 
 
